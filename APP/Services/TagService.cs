@@ -41,7 +41,18 @@ namespace APP.Services
                 Name = t.Name,
                 BlogTitlesR = string.Join(", ", t.BlogTags
                     .OrderBy(bt => bt.Blog.Title).Select(bt => bt.Blog.Title)),
-                BlogCountR = t.BlogTags.Count
+                BlogCountR = t.BlogTags.Count,
+                BlogsR = t.BlogTags.OrderBy(bt => bt.Blog.Title)
+                    .Select(bt => new BlogResponse
+                    {
+                        Id = bt.Blog.Id,
+                        Title = bt.Blog.Title,
+                        Content = bt.Blog.Content,
+                        Rating = bt.Blog.Rating,
+                        PublishDate = bt.Blog.PublishDate,
+                        IsArchived = bt.Blog.IsArchived,
+                        UserId = bt.Blog.UserId
+                    }).ToList()
             });
         }
 

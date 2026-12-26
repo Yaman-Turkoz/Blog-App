@@ -12,5 +12,8 @@ namespace APP.Models
 
         [DisplayName("Blog Count")]
         public int BlogCountR { get; set; }
+        
+        [DisplayName("Blogs")]
+        public List<BlogResponse> BlogsR { get; set; }
     }
 }

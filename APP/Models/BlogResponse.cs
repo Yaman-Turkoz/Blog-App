@@ -30,5 +30,8 @@ namespace APP.Models
 
         [DisplayName("Tags")]
         public string TagNamesR { get; set; }
+        
+        [DisplayName("Tags")]
+        public List<TagResponse> TagsR { get; set; }
     }
 }

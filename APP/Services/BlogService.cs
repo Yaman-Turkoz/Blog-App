@@ -37,10 +37,16 @@ namespace APP.Services
                 UserName = b.UserName,
                 UserId = b.UserId,
                 RatingR = b.Rating.HasValue ? b.Rating.Value.ToString("N1") : string.Empty,
-                PublishDateR = b.PublishDate.ToString("MM/dd/yyyy HH:mm:ss"),
+                PublishDateR = b.PublishDate.ToString("MM/dd/yyyy"),
                 IsArchivedR = b.IsArchived ? "Yes" : "No",
                 TagNamesR = string.Join(", ", b.BlogTags
-                    .OrderBy(bt => bt.Tag.Name).Select(bt => bt.Tag.Name))
+                    .OrderBy(bt => bt.Tag.Name).Select(bt => bt.Tag.Name)),
+                TagsR = b.BlogTags.OrderBy(bt => bt.Tag.Name)
+                    .Select(bt => new TagResponse
+                    {
+                        Id = bt.Tag.Id,
+                        Name = bt.Tag.Name
+                    }).ToList()
             });
         }
 
