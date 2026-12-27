@@ -44,12 +44,9 @@ namespace APP.Migrations
                     b.Property<int?>("UserId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("TEXT");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Blogs");
                 });
@@ -193,6 +190,15 @@ namespace APP.Migrations
                     b.ToTable("UserRoles");
                 });
 
+            modelBuilder.Entity("APP.Domain.Blog", b =>
+                {
+                    b.HasOne("APP.Domain.User", "User")
+                        .WithMany("Blogs")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("APP.Domain.BlogTag", b =>
                 {
                     b.HasOne("APP.Domain.Blog", "Blog")
@@ -264,6 +270,8 @@ namespace APP.Migrations
 
             modelBuilder.Entity("APP.Domain.User", b =>
                 {
+                    b.Navigation("Blogs");
+
                     b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618

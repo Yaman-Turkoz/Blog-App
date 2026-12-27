@@ -14,18 +14,22 @@ namespace MVC.Controllers
     {
         private readonly IService<BlogRequest, BlogResponse> _blogService;
         private readonly IService<TagRequest, TagResponse> _tagService;
+        private readonly IService<UserRequest, UserResponse> _userService;
 
         public BlogsController(
             IService<BlogRequest, BlogResponse> blogService,
-            IService<TagRequest, TagResponse> tagService
+            IService<TagRequest, TagResponse> tagService,
+            IService<UserRequest, UserResponse> userService
         )
         {
             _blogService = blogService;
             _tagService = tagService;
+            _userService = userService;
         }
 
         private void SetViewData()
         {
+            ViewData["UserId"] = new SelectList(_userService.List(), "Id", "UserName");
             ViewBag.TagIds = new MultiSelectList(_tagService.List(), "Id", "Name");
         }
 

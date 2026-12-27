@@ -19,10 +19,10 @@ namespace APP.Domain
 
         public bool IsArchived { get; set; }
 
-        [Required, StringLength(30)]
-        public string UserName { get; set; }
+        // For blogs-user one to many relationship.
+        public int? UserId { get; set; } // foreign key to the User entity
 
-        public int? UserId { get; set; }
+        public User User { get; set; }
 
         
         public List<BlogTag> BlogTags { get; set; } = new();

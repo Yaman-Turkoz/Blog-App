@@ -45,6 +45,8 @@ namespace APP.Services
                                            // from User entities.
                 .ThenInclude(ur => ur.Role) // Then include Role entities
                                             // from UserRole entities.
+                .Include(u => u.Blogs) // Include Blog entities
+                                       // from User entities.
                 .OrderByDescending(u => u.Score)
                 .ThenByDescending(u => u.RegistrationDate)
                 .ThenBy(u => u.UserName);
@@ -289,6 +291,10 @@ namespace APP.Services
             var userEntity = DbSingle(id);
             if (userEntity is null)
                 return Error("User not found!");
+
+            // Check if the User entity has relational Blog entities.
+            if (userEntity.Blogs.Any())
+                return Error("User has relational blogs!");
 
             // Delete the relational UserRole entities first even Cascade
             // delete rule is defined in the database (recommended).

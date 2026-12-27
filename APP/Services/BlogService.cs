@@ -17,6 +17,7 @@ namespace APP.Services
         protected override IQueryable<Blog> DbQuery()
         {
             return base.DbQuery()
+                .Include(b => b.User)
                 .Include(b => b.BlogTags)
                 .ThenInclude(bt => bt.Tag)
                 .OrderByDescending(b => b.PublishDate)
@@ -34,13 +35,22 @@ namespace APP.Services
                 Rating = b.Rating,
                 PublishDate = b.PublishDate,
                 IsArchived = b.IsArchived,
-                UserName = b.UserName,
                 UserId = b.UserId,
                 RatingR = b.Rating.HasValue ? b.Rating.Value.ToString("N1") : string.Empty,
                 PublishDateR = b.PublishDate.ToString("MM/dd/yyyy"),
                 IsArchivedR = b.IsArchived ? "Yes" : "No",
+                // Way 1:
+                UserNameR = b.User != null ? b.User.UserName : string.Empty,
+                // Way 2:
+                UserR = b.User != null ? new UserResponse
+                {
+                    Id = b.User.Id,
+                    UserName = b.User.UserName
+                } : null,
+                // Way 1:
                 TagNamesR = string.Join(", ", b.BlogTags
                     .OrderBy(bt => bt.Tag.Name).Select(bt => bt.Tag.Name)),
+                // Way 2:
                 TagsR = b.BlogTags.OrderBy(bt => bt.Tag.Name)
                     .Select(bt => new TagResponse
                     {
@@ -64,7 +74,6 @@ namespace APP.Services
                 Rating = blogEntity.Rating,
                 PublishDate = blogEntity.PublishDate,
                 IsArchived = blogEntity.IsArchived,
-                UserName = blogEntity.UserName,
                 UserId = blogEntity.UserId,
                 TagIds = blogEntity.TagIds
             };
@@ -82,7 +91,6 @@ namespace APP.Services
                 Rating = request.Rating,
                 PublishDate = request.PublishDate.Value,
                 IsArchived = request.IsArchived,
-                UserName = request.UserName.Trim(),
                 UserId = request.UserId,
                 TagIds = request.TagIds
             };
@@ -108,7 +116,6 @@ namespace APP.Services
             blogEntity.Rating = request.Rating;
             blogEntity.PublishDate = request.PublishDate.Value;
             blogEntity.IsArchived = request.IsArchived;
-            blogEntity.UserName = request.UserName.Trim();
             blogEntity.UserId = request.UserId;
             blogEntity.TagIds = request.TagIds;
             DbUpdate(blogEntity);

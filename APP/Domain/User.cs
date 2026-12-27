@@ -77,6 +77,10 @@ namespace APP.Domain
         public List<UserRole> UserRoles { get; set; }
             = new(); // = new List<UserRole>(); can also be written
 
+        // For user-blogs one to many relationship.
+        public List<Blog> Blogs { get; set; }
+            = new();
+
         // This property helps to easily manage the UserRoles relational entities
         // by User entity's Role Id values.
         // NotMapped attribute means no column in the Users table will be created

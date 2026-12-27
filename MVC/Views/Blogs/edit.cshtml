@@ -47,16 +47,11 @@
             </div>
         </div>
         <div class="row mb-3">
-            <label asp-for="UserName" class="col-2 col-form-label fw-bold"></label>
-            <div class="col-10">
-                <input asp-for="UserName" class="form-control" />
-                <span asp-validation-for="UserName" class="text-danger"></span>
-            </div>
-        </div>
-        <div class="row mb-3">
             <label asp-for="UserId" class="col-2 col-form-label fw-bold"></label>
             <div class="col-10">
-                <input asp-for="UserId" class="form-control" />
+                <select asp-for="UserId" class="form-select" asp-items="ViewBag.UserId">
+                    <option value="">-- Select --</option>
+                </select>
                 <span asp-validation-for="UserId" class="text-danger"></span>
             </div>
         </div>

@@ -121,7 +121,6 @@ namespace APP.Domain
                 Rating = 9.5m,
                 PublishDate = new DateTime(2026, 11, 10, 10, 0, 0),
                 IsArchived = false,
-                UserName = adminUser.UserName,
                 UserId = adminUser.Id,
                 BlogTags = new List<BlogTag>
                 {
@@ -136,7 +135,6 @@ namespace APP.Domain
                 Rating = 8.5m,
                 PublishDate = new DateTime(2026, 11, 15, 14, 30, 0),
                 IsArchived = false,
-                UserName = adminUser.UserName,
                 UserId = adminUser.Id,
                 BlogTags = new List<BlogTag>
                 {
@@ -152,7 +150,6 @@ namespace APP.Domain
                 Rating = 9.0m,
                 PublishDate = new DateTime(2026, 12, 1, 9, 15, 0),
                 IsArchived = false,
-                UserName = regularUser.UserName,
                 UserId = regularUser.Id,
                 BlogTags = new List<BlogTag>
                 {
@@ -166,7 +163,6 @@ namespace APP.Domain
                 Rating = 7.0m,
                 PublishDate = new DateTime(2026, 12, 10, 16, 45, 0),
                 IsArchived = true,
-                UserName = regularUser.UserName,
                 UserId = regularUser.Id,
                 BlogTags = new List<BlogTag>
                 {

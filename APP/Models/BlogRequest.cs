@@ -23,12 +23,9 @@ namespace APP.Models
         [DisplayName("Archived")]
         public bool IsArchived { get; set; }
 
+        // For blogs-user one to many relationship.
         [Required(ErrorMessage = "{0} is required!")]
-        [StringLength(30, ErrorMessage = "{0} must be maximum {1} characters!")]
-        [DisplayName("User Name")]
-        public string UserName { get; set; }
-
-        [DisplayName("User ID")]
+        [DisplayName("User")]
         public int? UserId { get; set; }
 
         [DisplayName("Tags")]

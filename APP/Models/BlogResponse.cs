@@ -12,10 +12,6 @@ namespace APP.Models
         public DateTime PublishDate { get; set; }
         public bool IsArchived { get; set; }
 
-        [DisplayName("User Name")]
-        public string UserName { get; set; }
-
-        [DisplayName("User ID")]
         public int? UserId { get; set; }
 
         // Custom and formatted response properties end with R.
@@ -28,9 +24,19 @@ namespace APP.Models
         [DisplayName("Archived")]
         public string IsArchivedR { get; set; }
 
+        // Way 1:
+        [DisplayName("User")]
+        public string UserNameR { get; set; }
+
+        // Way 2:
+        [DisplayName("User")]
+        public UserResponse UserR { get; set; }
+
+        // Way 1:
         [DisplayName("Tags")]
         public string TagNamesR { get; set; }
-        
+
+        // Way 2:
         [DisplayName("Tags")]
         public List<TagResponse> TagsR { get; set; }
     }
