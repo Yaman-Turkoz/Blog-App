@@ -242,7 +242,7 @@ namespace MVC.Controllers
             // to the redirected action's view
 
             // if the user deleted his/her own account, log out the user
-            if (IsOwnAccount(id))
+            if (response.IsSuccessful && IsOwnAccount(id))
                 return RedirectToAction("Logout", "Auth");
 
             return RedirectToAction(nameof(Index)); 
