@@ -1,6 +1,7 @@
 #nullable disable
 using APP.Models;
 using CORE.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MVC.Controllers
 {
+    [Authorize]
     public class BlogsController : Controller
     {
         private readonly IService<BlogRequest, BlogResponse> _blogService;
@@ -32,6 +34,7 @@ namespace MVC.Controllers
             TempData[key] = message;
         }
 
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var list = _blogService.List();
@@ -46,12 +49,14 @@ namespace MVC.Controllers
             return View(item); // return response item as model to the Details view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             SetViewData(); // set ViewData dictionary to carry extra data other than the model to the view
             return View(); // return Create view with no model
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Create(BlogRequest blog)
         {
@@ -69,6 +74,7 @@ namespace MVC.Controllers
             return View(blog); // return request as model to the Create view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var item = _blogService.Edit(id);
@@ -78,6 +84,7 @@ namespace MVC.Controllers
             return View(item); // return request as model to the Edit view
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Edit(BlogRequest blog)
         {
@@ -95,6 +102,7 @@ namespace MVC.Controllers
             return View(blog); // return request as model to the Edit view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var item = _blogService.Single(id);
@@ -103,6 +111,7 @@ namespace MVC.Controllers
             return View(item); // return response item as model to the Delete view
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken, ActionName("Delete")]
         public IActionResult DeleteConfirmed(int id)
         {

@@ -1,6 +1,7 @@
 #nullable disable
 using APP.Models;
 using CORE.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace MVC.Controllers
 {
+    [Authorize]
     public class TagsController : Controller
     {
         private readonly IService<TagRequest, TagResponse> _tagService;
@@ -43,12 +45,14 @@ namespace MVC.Controllers
             return View(item); // return response item as model to the Details view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             SetViewData(); // set ViewData dictionary to carry extra data other than the model to the view
             return View(); // return Create view with no model
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Create(TagRequest tag)
         {
@@ -66,6 +70,7 @@ namespace MVC.Controllers
             return View(tag); // return request as model to the Create view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Edit(int id)
         {
             var item = _tagService.Edit(id);
@@ -75,6 +80,7 @@ namespace MVC.Controllers
             return View(item); // return request as model to the Edit view
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken]
         public IActionResult Edit(TagRequest tag)
         {
@@ -92,6 +98,7 @@ namespace MVC.Controllers
             return View(tag); // return request as model to the Edit view
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var item = _tagService.Single(id);
@@ -100,6 +107,7 @@ namespace MVC.Controllers
             return View(item); // return response item as model to the Delete view
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpPost, ValidateAntiForgeryToken, ActionName("Delete")]
         public IActionResult DeleteConfirmed(int id)
         {

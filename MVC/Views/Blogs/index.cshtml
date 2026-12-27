@@ -17,7 +17,12 @@
 <div class="@containerDivClass">
     <div class="row mb-3">
         <div class="col-10">@Model.Count() record(s) found.</div>
-        <div class="col-2 text-end"><a asp-action="Create">Create</a></div>
+        <div class="col-2 text-end">
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create">Create</a>
+            }
+        </div>
     </div>
     <table class="table table-striped table-hover">
         <thead class="table-secondary">
@@ -44,9 +49,19 @@
                 <td>@Html.DisplayFor(model => item.UserName)</td>
                 <td>@Html.DisplayFor(model => item.TagNamesR)</td>
                 <td class="text-end w-25">
-                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-action="Add" asp-controller="BlogSession" asp-route-blogId="@item.Id">Add to Temp Blogs</a>
+                        @:&nbsp;|&nbsp;
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    }
+                    @if (User.IsInRole("Admin"))
+                    {
+                        @:&nbsp;|&nbsp;
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                        @:&nbsp;|&nbsp;
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    }
                 </td>
             </tr>
         }
